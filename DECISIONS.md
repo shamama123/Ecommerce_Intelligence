@@ -71,6 +71,25 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 - Product and category analysis excludes gift cards, because they are stored value, not product consumption.
 - Revenue and frequency KPIs state whether gift cards are included.
 - **Open:** whether gift-card purchases count as customer activity for churn labels is tested when churn is defined.## Naming conventions
+
+## D-008: Extreme prices and quantities are kept (2026-12-02)
+
+**Question.** Are the extreme prices (0.01 to 6,398.95) and quantities (up to 339) errors or genuine? This resolves the price and quantity item left open in D-003.
+
+**Evidence**
+- The ten highest prices are real-looking products (a 96TB storage array, a 4K projector, gaming computers) at plausible prices.
+- The ten largest quantities are all photo prints priced 0.12 to 0.17 each; the largest line is worth 50.85.
+- The largest line values are plausible bulk or business purchases (batteries, phones, vacuums) and bulk eGift cards, already covered by D-007.
+- Only 260 rows (0.014%) are priced at 0.10 or less; a few dozen of them (jewellery, books) look like promotions or placeholders.
+- The top 0.1% of lines (1,850 rows) hold 4.2% of revenue.
+
+**Decision.** Keep all extreme prices and quantities. No rows are deleted or capped in the cleaning step.
+
+**Consequences**
+- Analysis uses medians, log scales and, where a model needs it, documented capping at feature level.
+- Some product titles contain encoding damage. This does not affect numeric analysis.
+- **Open:** 71 rows priced at 0.10 or less have no category, and three high-priced rows have no category or title. They cannot be checked.
+
 ## Naming conventions
 | Item | Convention | Example |
 |---|---|---|
@@ -83,3 +102,4 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 | Tests | test_ prefix | `tests/test_cleaning.py` |
 | Data files | lowercase, underscores | `purchases_clean.parquet` |
 | Commits | short, imperative, specific | `Add churn label with 180-day window` |
+
