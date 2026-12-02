@@ -90,6 +90,25 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 - Some product titles contain encoding damage. This does not affect numeric analysis.
 - **Open:** 71 rows priced at 0.10 or less have no category, and three high-priced rows have no category or title. They cannot be checked.
 
+## D-009: Missing values are kept and labelled (2026-12-02)
+
+**Question.** Why are state (87,812 rows), title (89,740), category (89,458) and product code (973) missing, and how should they be treated? This resolves the missing-value item left open in D-003.
+
+**Evidence**
+- Title and category are missing together: 98.9% of rows without a title also lack a category.
+- Title and category are missing far more often for older purchases: 10.5% of rows in 2018, falling to 0.6% in 2023. A plausible cause is products that have since left the Amazon catalogue. This is an inference, not proven.
+- State is missing independently of title and category (about 2,000 rows overlap) and at a steady 4.4% to 5.0% in every year. The affected rows are mostly gift cards and downloadable games and software, which are not shipped.
+- Missing titles are spread across 4,694 of 5,027 customers, and the top 10 customers hold 2.8%.
+- Rows without a title are slightly pricier (median 15.97 against 13.99) and hold 5.3% of revenue.
+- Product code is missing in 973 rows (0.05%).
+
+**Decision.** Keep all rows. Do not impute or drop values for state, title, category or product code.
+
+**Consequences**
+- Missing category and state appear as an explicit "unknown" label in analysis.
+- Category results report coverage by year, because coverage varies from about 90% (2018) to about 99% (2023), which can distort trends in category mix. This refines the "about 95%" overall figure in the feasibility table.
+- Missing state is structural (nothing shipped), so it is not used as a plain geographic feature.
+- Titles are not used as text: many are missing and some contain encoding damage.
 ## Naming conventions
 | Item | Convention | Example |
 |---|---|---|
