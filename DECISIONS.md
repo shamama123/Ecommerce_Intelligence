@@ -119,6 +119,16 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 **Trade-off:** about five months of recent data are unused for most customers. The choice of cutoff is tested against 2022-09-30 to check that conclusions do not depend on it.
 
 **Status:** accepted. One customer with a last order in 2023-09 is handled separately.
+
+## D-011: An order is one customer on one date (2026-12-03)
+
+**Evidence:** the data has no order identifier. Grouping purchase lines by customer and date gives 824,910 orders from 1,850,716 lines (2.24 lines per order on average; 52.2% single-line orders). Counting every line as an order would overstate purchase frequency and understate average order value by more than a factor of two.
+
+**Decision:** an order is the set of purchase lines of one customer on one date. All order-based KPIs (AOV, purchase frequency, repeat purchase rate, inter-purchase intervals) use this definition.
+
+**Sensitivity:** splitting an order by shipping state would give 844,963 orders (+2.4%). Part of this difference is likely caused by missing states labelled UNKNOWN, so the true effect is smaller. The simpler definition is kept.
+
+**Status:** accepted.
 ## Naming conventions
 | Item | Convention | Example |
 |---|---|---|
