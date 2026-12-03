@@ -109,6 +109,16 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 - Category results report coverage by year, because coverage varies from about 90% (2018) to about 99% (2023), which can distort trends in category mix. This refines the "about 95%" overall figure in the feasibility table.
 - Missing state is structural (nothing shipped), so it is not used as a plain geographic feature.
 - Titles are not used as text: many are missing and some contain encoding damage.
+
+## D-010: Observation window ends 2022-10-31 (2026-12-03)
+
+**Evidence:** about 85% of customers have their last order inside a five-month band (Nov 2022 to Mar 2023), while a typical earlier month holds 10 to 66 last orders. Monthly revenue and active customers fall sharply in the same period. This matches per-customer export dates, so the final months are incomplete rather than a real decline.
+
+**Decision:** data after 2022-10-31 stays in the database but is excluded from KPI trends and churn labelling. Churn is assessed as of 2022-10-31 for every customer.
+
+**Trade-off:** about five months of recent data are unused for most customers. The choice of cutoff is tested against 2022-09-30 to check that conclusions do not depend on it.
+
+**Status:** accepted. One customer with a last order in 2023-09 is handled separately.
 ## Naming conventions
 | Item | Convention | Example |
 |---|---|---|
