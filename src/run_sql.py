@@ -19,7 +19,7 @@ def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("usage: python src/run_sql.py sql/<file>.sql")
     result = run_query(sys.argv[1])
-    with pd.option_context("display.max_rows", 200, "display.width", 160):
+    with pd.option_context("display.max_rows", 200, "display.width", 200, "display.max_columns", None):
         print(result)
     print(f"\n{len(result)} rows")
 
