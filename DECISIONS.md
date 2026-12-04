@@ -118,6 +118,8 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 
 **Trade-off:** about five months of recent data are unused for most customers. The choice of cutoff is tested against 2022-09-30 to check that conclusions do not depend on it.
 
+**Sensitivity:** ending the window at 2022-08-31, 2022-09-30 or 2022-10-31 changes totals by about 4.4% (more months, more orders) but leaves ratio KPIs stable: average order value 53.09 to 53.14, repeat rate 99.6% to 99.7%. Monthly added orders stay steady through October, so October is not visibly truncated. The cutoff is kept.
+
 **Status:** accepted. One customer with a last order in 2023-09 is handled separately.
 
 ## D-011: An order is one customer on one date (2026-12-03)
