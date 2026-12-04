@@ -17,9 +17,9 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 - 4,281 customers (85%) have their first order in 2018, the left edge of the data.
 
 **Consequences**
-- No single global cutoff date for inactivity. Churn windows must account for each customer's observation end. **Open.**
+- No single global cutoff date for inactivity. Churn windows must account for each customer's observation end. Resolved by D-010: one common cutoff (2022-10-31), placed before the earliest export dates, is fair to every customer.
 - Cohort retention is meaningful only for customers first seen in 2019 or later. The 2018 group is an "established at window start" baseline, not an acquisition cohort.
-- Modelling uses 2018-2022. 2023 is treated as incomplete, not as a holdout. **Open.**
+- Modelling uses data up to the D-010 cutoff (2022-10-31). 2023 is treated as incomplete, not as a holdout. **Open.**
 - Churn is a behavioural proxy (no cancellation data exists).
 
 ## D-002: Out-of-window records (2026-12-01)
@@ -30,9 +30,9 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 ## D-003: Data quality observations (2026-12-01)
 
 - Missing: state 87,812; title 89,740; category 89,458; product code 973. Date, price, quantity and customer ID are complete.
-- 11,624 fully duplicated rows. **Open:** decide whether they are repeat purchases or errors.
-- Price ranges from 0.01 to 6,398.95; quantity up to 339. **Open:** inspect extremes.
-- No order ID. **Open:** define an order, likely as one customer on one date.
+- 11,624 fully duplicated rows. **Open:** decide whether they are repeat purchases or errors. Resolved in D-006.
+- Price ranges from 0.01 to 6,398.95; quantity up to 339. **Open:** inspect extremes. Resolved in D-008.
+- No order ID. **Open:** define an order, likely as one customer on one date. Resolved in D-011.
 
 ## D-004: Sensitive survey fields (2026-12-01)
 
@@ -57,9 +57,11 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 
 **Consequences**
 - The cleaning pipeline does not drop rows for being duplicates.
-- Order-level metrics use one order per customer per day, so they are unaffected. Line-level metrics change by at most 0.6% overall.
+- Order-level metrics use one order per customer per day, so they are unaffected. Line-level metrics change by about 0.6% overall.
 - The pattern is a judgement, not proof: the data cannot show whether an individual duplicate is a real purchase.
-- **Open:** the customer with the most duplicates (782 extra rows), most of them in groups smaller than 10 copies, has not been examined.
+- **Resolved:** the customer with the most duplicates (782 extra rows in 247 groups, at most 8 copies in a group) was examined; it is one of 12 customers with 100 or more extra rows, see the extent check below.
+
+**Extent check (2026-12-04):** exact duplicate rows total 11,624 extra rows across 1,994 customers, which is 0.63% of purchase lines and 0.41% of revenue. Order counts are unaffected because an order is one customer on one date. The decision to keep duplicates stands.
 
 ## D-007: Gift cards are kept and flagged (2026-12-02)
 
@@ -68,9 +70,9 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 **Decision.** Keep gift cards in the cleaned data with a boolean column `is_gift_card`.
 
 **Consequences**
-- Product and category analysis excludes gift cards, because they are stored value, not product consumption.
+- Product and category analysis reports gift cards separately, because they are stored value, not product consumption.
 - Revenue and frequency KPIs state whether gift cards are included.
-- **Open:** whether gift-card purchases count as customer activity for churn labels is tested when churn is defined.## Naming conventions
+- **Open:** whether gift-card purchases count as customer activity for churn labels is tested when churn is defined.
 
 ## D-008: Extreme prices and quantities are kept (2026-12-02)
 
@@ -116,11 +118,11 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 
 **Decision:** data after 2022-10-31 stays in the database but is excluded from KPI trends and churn labelling. Churn is assessed as of 2022-10-31 for every customer.
 
-**Trade-off:** about five months of recent data are unused for most customers. The choice of cutoff is tested against 2022-09-30 to check that conclusions do not depend on it.
+**Trade-off:** about five months of recent data are unused for most customers. The choice of cutoff was tested against earlier cutoffs (see Sensitivity below).
 
 **Sensitivity:** ending the window at 2022-08-31, 2022-09-30 or 2022-10-31 changes totals by about 4.4% (more months, more orders) but leaves ratio KPIs stable: average order value 53.09 to 53.14, repeat rate 99.6% to 99.7%. Monthly added orders stay steady through October, so October is not visibly truncated. The cutoff is kept.
 
-**Status:** accepted. One customer with a last order in 2023-09 is handled separately.
+**Status:** accepted. The one customer with orders after March 2023 (41 lines after the cutoff) needs no special handling, because the cutoff already excludes them.
 
 ## D-011: An order is one customer on one date (2026-12-03)
 
@@ -134,12 +136,14 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 
 ## D-012: Category analysis is descriptive, with a top-N view (2026-12-04)
 
-**Evidence:** there are 1,870 distinct category labels (excluding UNKNOWN). 106 categories are needed to reach 50% of revenue and 398 to reach 80%. The 15 largest categories hold about 23% of revenue, and UNKNOWN alone holds 5.6%. Average line value ranges from about 15 (books) to about 577 (notebook computers).
+**Evidence:** there are 1,870 distinct category labels (excluding UNKNOWN; gift-card labels are included). Reaching 50% of categorised revenue takes 106 categories, and reaching 80% takes 398. UNKNOWN alone holds 5.6% of revenue, and the 14 largest named categories together hold about 18%. Among the 15 largest labels, average line value ranges from about 15 (books) to about 577 (notebook computers).
 
 **Decision:** category is used for descriptive reporting: the largest categories are shown individually, the rest as "other", with UNKNOWN and gift cards reported separately. Category is not used for segmentation or as a direct model input. If it is needed later, categories are first grouped into a small number of broader groups and the grouping is documented.
 
 **Status:** accepted.
+
 ## Naming conventions
+
 | Item | Convention | Example |
 |---|---|---|
 | Repo | as created on GitHub | `Ecommerce_Intelligence` |
@@ -151,4 +155,3 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 | Tests | test_ prefix | `tests/test_cleaning.py` |
 | Data files | lowercase, underscores | `purchases_clean.parquet` |
 | Commits | short, imperative, specific | `Add churn label with 180-day window` |
-
