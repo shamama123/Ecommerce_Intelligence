@@ -131,6 +131,14 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 **Sensitivity:** splitting an order by shipping state would give 844,963 orders (+2.4%). Part of this difference is likely caused by missing states labelled UNKNOWN, so the true effect is smaller. The simpler definition is kept.
 
 **Status:** accepted.
+
+## D-012: Category analysis is descriptive, with a top-N view (2026-12-04)
+
+**Evidence:** there are 1,870 distinct category labels (excluding UNKNOWN). 106 categories are needed to reach 50% of revenue and 398 to reach 80%. The 15 largest categories hold about 23% of revenue, and UNKNOWN alone holds 5.6%. Average line value ranges from about 15 (books) to about 577 (notebook computers).
+
+**Decision:** category is used for descriptive reporting: the largest categories are shown individually, the rest as "other", with UNKNOWN and gift cards reported separately. Category is not used for segmentation or as a direct model input. If it is needed later, categories are first grouped into a small number of broader groups and the grouping is documented.
+
+**Status:** accepted.
 ## Naming conventions
 | Item | Convention | Example |
 |---|---|---|
