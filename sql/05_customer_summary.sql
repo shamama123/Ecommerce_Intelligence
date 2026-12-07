@@ -1,7 +1,7 @@
 -- One row per customer, built from orders inside the observation window.
 -- Observation window: D-010. Order = one customer on one date: D-011.
 WITH params AS (
-    SELECT '2022-10-31' AS cutoff
+    SELECT :cutoff AS cutoff
 ),
 orders AS (
     SELECT

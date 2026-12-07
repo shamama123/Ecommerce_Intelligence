@@ -3,7 +3,7 @@
 WITH window_lines AS (
     SELECT *
     FROM purchase_lines
-    WHERE order_date <= '2022-10-31'
+    WHERE order_date <= :cutoff
 ),
 total AS (
     SELECT SUM(line_value) AS revenue

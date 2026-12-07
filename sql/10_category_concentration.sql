@@ -2,7 +2,7 @@
 WITH by_category AS (
     SELECT category, SUM(line_value) AS revenue
     FROM purchase_lines
-    WHERE order_date <= '2022-10-31'
+    WHERE order_date <= :cutoff
       AND category <> 'UNKNOWN'
     GROUP BY category
 ),

@@ -6,7 +6,7 @@ WITH orders AS (
         order_date,
         SUM(line_value) AS order_value
     FROM purchase_lines
-    WHERE order_date <= '2022-10-31'
+    WHERE order_date <= :cutoff
       AND substr(order_date, 6, 5) <= '10-31'
     GROUP BY customer_id, order_date
 ),

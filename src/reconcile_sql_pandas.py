@@ -1,13 +1,22 @@
-"""Independent check: rebuild the customer summary in pandas and compare it with the SQL table."""
+"""Independent check: rebuild the customer summary in pandas and compare it with the SQL table.
+
+Why: two implementations of the same definition (SQL and pandas) that agree on every
+customer are strong evidence that the definition was coded as intended. Both read the
+observation window end from src/config.py (decision D-010).
+
+Objective: Objective 1 (reliable, verified data foundation).
+"""
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 
 import pandas as pd
 
+from src.config import OBSERVATION_END
+
 CLEAN_PATH = Path("data/processed/purchases_clean.parquet")
 DB_PATH = Path("data/processed/commerce.db")
-CUTOFF = pd.Timestamp("2022-10-31")  # same observation window as the SQL
+CUTOFF = pd.Timestamp(OBSERVATION_END)
 
 
 def customer_summary_pandas(df: pd.DataFrame) -> pd.DataFrame:
