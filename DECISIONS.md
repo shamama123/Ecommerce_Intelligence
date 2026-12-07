@@ -222,6 +222,41 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 
 **Status:** accepted as the first segmentation.
 
+## D-016: K-means clustering with four clusters (2026-12-07)
+
+**Question.** Does clustering on recency, frequency and average order value find structure that the rule-based segments (D-015) miss, and how many clusters can be defended?
+
+**Evidence** (4,867 customers with at least one order in the 365-day window; the 148 without are excluded and counted as inactive)
+- Inputs are log(1 + x) of recency, frequency and average order value, standardised.
+- Silhouette scores fall from 0.351 (2 clusters) to 0.239 (8 clusters): weak structure, consistent with a continuum and not separate groups.
+- Stability under 20 resamples of 80% of the customers (mean adjusted Rand index): 0.982 for 2 clusters, 0.966 for 3, 0.967 for 4, 0.934 for 5 and 0.774 for 6.
+- Agreement with the rule-based segments: adjusted Rand index 0.333.
+
+**Decision.** Use four clusters. This is the largest number whose worst resample stays above 0.9. It is a choice of granularity, not evidence of four natural groups.
+
+| Cluster | Customers | Share of customers | Share of revenue | Median recency (days) | Median orders | Median order value |
+|---|---|---|---|---|---|---|
+| 1 | 1,579 | 32.4% | 65.7% | 2 | 72 | 54.0 |
+| 2 | 1,456 | 29.9% | 15.4% | 9 | 29 | 36.4 |
+| 3 | 1,024 | 21.0% | 17.3% | 20 | 16 | 83.2 |
+| 4 | 808 | 16.6% | 1.6% | 83 | 5 | 34.2 |
+
+Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
+
+**Reading**
+- Cluster 1: frequent, recent buyers. 79% of the Champions (1,335 of 1,695) are in it.
+- Cluster 2: steady buyers with small baskets.
+- Cluster 3: larger baskets and fewer orders. It has roughly half the orders of cluster 2 but a higher median spend (1,251 against 1,026), a difference that rule-based RFM on total spend cannot show.
+- Cluster 4: low engagement, with a median of 5 orders and 83 days since the last one. It includes 137 customers who ordered recently but rarely.
+
+**Limits**
+- The rule-based segments stay in use for recency-driven lifecycle actions, and the clusters add basket size as a second view. They are two descriptions of the same customers, not competing truths.
+- Cluster names describe medians; they are not discovered customer types.
+- Stability was tested at one point in time. Stability over time and migration between segments need earlier cutoffs. **Open.**
+- Observational: no claim about what drives membership.
+
+**Status:** accepted.
+
 ## Naming conventions
 
 | Item | Convention | Example |
