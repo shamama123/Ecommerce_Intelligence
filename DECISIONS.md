@@ -167,6 +167,28 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 - Lifetime order counts are reported descriptively only, not used as a frequency measure.
 
 **Status:** accepted.
+## D-014: RFM inputs and what each segmentation uses (2026-12-07)
+
+**Question.** Are recency, frequency and monetary value separate enough to score or cluster as they stand?
+
+**Evidence** (5,015 customers, 365-day window for frequency and monetary value):
+- Recency: median 9 days, 95th percentile 243, skew 5.9. 635 customers (12.7%) have 90 or more days, 342 (6.8%) have 180 or more and 148 (3.0%) have 365 or more. These match the no-order counts of the window query.
+- Frequency: median 28, mean 40.1. Monetary value: median 1,327.64, mean 2,213.83. Average order value: median 47.80.
+- Rank correlations: frequency with monetary value 0.92; recency with frequency -0.70; average order value with frequency 0.08, with recency -0.06, with monetary value 0.44.
+- The lower quarter of recency lies within 3 days, so equal-size score groups would split differences of a day or two and lump the genuinely inactive into one group.
+
+**Decision**
+- Rule-based RFM uses recency, frequency and monetary value over the D-013 window. Recency is scored in fixed day bands, not equal-size groups. Frequency and monetary value are scored by quintile.
+- Clustering uses log(1 + x) of recency, frequency and average order value, standardised. Monetary value is kept for profiling and revenue contribution but not used as a clustering input, because it repeats frequency.
+
+**Consequences**
+- The two segmentations are compared for agreement and stability before either is relied on.
+- The 148 customers with no order in the window have no average order value; their handling is recorded when clustering is built.
+- The 48 partial-window customers (D-013) stay flagged.
+
+**Open:** the exact recency bands and the number of clusters.
+
+**Status:** accepted for the inputs; settings open.
 ## Naming conventions
 
 | Item | Convention | Example |
