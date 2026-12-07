@@ -141,7 +141,32 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 **Decision:** category is used for descriptive reporting: the largest categories are shown individually, the rest as "other", with UNKNOWN and gift cards reported separately. Category is not used for segmentation or as a direct model input. If it is needed later, categories are first grouped into a small number of broader groups and the grouping is documented.
 
 **Status:** accepted.
+## D-013: Frequency is measured over a fixed 365-day window (2026-12-07)
 
+**Question.** Over what period should purchase frequency be measured, so that every customer is judged over the same time? Lifetime order counts mix behaviour with how long a customer was observed.
+
+**Evidence.** Four windows ending at the D-010 cutoff, 5,015 customers:
+
+| Window | Customers with no order | Average orders |
+|---|---|---|
+| 90 days | 12.7% (635) | 9.7 |
+| 180 days | 6.8% (342) | 19.6 |
+| 365 days | 3.0% (148) | 40.1 |
+| 730 days | 1.0% (49) | 80.2 |
+
+- Average orders roughly double as the window doubles, so purchasing runs at a steady rate and order count over a window is a fair measure of behaviour.
+- 487 customers bought in the last 365 days but not in the last 90, so a 90-day silence is weak evidence of churn. This applies when churn is defined.
+- A 365-day window contains one complete holiday season. A 90- or 180-day window ending on 31 October would exclude the November to December peak.
+- Only 48 customers (1.0%) have a first order inside the window and therefore less than a full year of history.
+
+**Decision.** Frequency is the number of orders (D-011) in the 365 days up to and including the cutoff, that is, order dates after 2021-10-31 and up to 2022-10-31.
+
+**Consequences**
+- Customers with a first order inside the window are flagged as partial-window and kept. Their frequency is understated; results are checked with and without them.
+- Whether the choice of window changes who counts as a high-frequency customer is tested when RFM scores are built.
+- Lifetime order counts are reported descriptively only, not used as a frequency measure.
+
+**Status:** accepted.
 ## Naming conventions
 
 | Item | Convention | Example |
