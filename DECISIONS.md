@@ -167,6 +167,9 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 - Lifetime order counts are reported descriptively only, not used as a frequency measure.
 
 **Status:** accepted.
+
+**Sensitivity (2026-12-07):** the rank correlation of frequency between the 365-day window and both the 180-day and 730-day windows is 0.97. Of the busiest fifth of customers at 365 days (1,011 customers), 88.0% are also in the busiest fifth at 180 days and 89.4% at 730 days. The window changes about one in nine of the top customers, so the choice is not material and 365 days stays.
+
 ## D-014: RFM inputs and what each segmentation uses (2026-12-07)
 
 **Question.** Are recency, frequency and monetary value separate enough to score or cluster as they stand?
@@ -189,6 +192,36 @@ Every analytical decision, its evidence and its consequence. Open items are mark
 **Open:** the exact recency bands and the number of clusters.
 
 **Status:** accepted for the inputs; settings open.
+
+## D-015: Rule-based RFM segments (2026-12-07)
+
+**Question.** Can customers be grouped into a small number of segments that differ in behaviour and value, using the RFM scores?
+
+**Evidence** (5,015 customers)
+- Recency is scored in fixed bands (0-7, 8-29, 30-89, 90-179 and 180 or more days); frequency and monetary value are scored by quintile.
+- 45% of customers score 5 on recency, so recency separates active from inactive customers but not active customers from each other.
+- 332 of the 342 customers with recency score 1 also have frequency score 1.
+- The busiest fifth by frequency holds 52% of 365-day revenue; customers with recency score 5 hold 71%.
+
+**Decision.** Six segments, using recency score r and the average of the frequency and monetary scores fm:
+
+| Segment | Rule | Customers | Share of customers | Share of 365-day revenue |
+|---|---|---|---|---|
+| Champions | r 4-5, fm 4 or more | 1,695 | 33.8% | 73.1% |
+| Regular | r 4-5, fm 2.5 to below 4 | 1,272 | 25.4% | 17.0% |
+| Light | r 4-5, fm below 2.5 | 731 | 14.6% | 3.0% |
+| Slipping | r 3 (30-89 days) | 682 | 13.6% | 5.5% |
+| At risk | r 2 (90-179 days) | 293 | 5.8% | 1.1% |
+| Inactive | r 1 (180 or more days) | 342 | 6.8% | 0.3% |
+
+**Limits**
+- Revenue shares use trailing 365-day spend. For quiet customers this is partly circular (they spent less because they stopped), so it cannot size revenue at risk. That needs spend before the gap.
+- Absolute recency bands treat a customer who buys every 5 days and one who buys every 70 days alike. A churn definition relative to each customer's own purchase interval is tested when churn is defined.
+- The segments describe behaviour and do not show what drives it.
+- **Open:** stability over time and agreement with clustering.
+
+**Status:** accepted as the first segmentation.
+
 ## Naming conventions
 
 | Item | Convention | Example |
