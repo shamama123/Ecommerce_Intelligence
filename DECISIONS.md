@@ -256,7 +256,27 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 - Observational: no claim about what drives membership.
 
 **Status:** accepted.
+## D-017: Churn is defined as 90 days without an order (2026-12-08)
 
+**Question.** How should churn be labelled when there are no cancellations (D-001) and customers often pause and return?
+
+**Evidence**
+- After a silence of 30, 90 and 180 days, 97.3%, 93.8% and 90.0% of silences ended in a return. These are lower bounds, because open gaps may still end in a return.
+- At a reference date 180 days before the cutoff (4,946 customers with at least 3 earlier orders), 93.5% ordered in the next 180 days. Silence measured against the customer's own average gap separated better than silence in days (52.3% returned at 8 or more own gaps, 67.3% at 90 or more days). Absolute silence caught more of the customers who did not return: about 73% of them had been silent for 60 or more days, against about a third for 4 or more own gaps.
+- About a third of the customers who did not return had been within one of their own gaps at the reference date, so part of churn is abrupt and cannot be seen from silence. This is an estimate from rounded percentages.
+- Label horizon, with no order in the next 60, 90, 120 and 180 days: 16.6%, 11.7%, 9.2% and 6.5% of customers (822, 580, 457 and 320). Of the 60-day and 90-day churners, 61.1% and 44.8% ordered again before the cutoff. Follow-up differs by row (120, 90, 60 and 0 days), so these shares are not like-for-like.
+
+**Decision.** Churn is "no order in the 90 days after the reference date", called 90-day inactivity. It is a behavioural proxy, not a cancellation. A 180-day label serves as the robustness check: model quality and main drivers are tested against it.
+- Features use data up to the reference date only.
+- The label window must end by 2022-10-31 (D-010), so the latest reference date is 2022-08-02 for the 90-day label and 2022-05-04 for the 180-day label.
+- Customers need at least 3 orders before the reference date.
+
+**Limits**
+- Nearly half of the 90-day positives are temporary pauses, so results speak of inactivity, and revenue at risk is described as at risk, not lost.
+- The positive class is small (about 12% at one reference date). Imbalance is handled in modelling with a later-period test, precision-recall measures and calibration, not accuracy.
+- Several reference dates are used for training to give the model more positives, with testing on a later date.
+
+**Status:** accepted.
 ## Naming conventions
 
 | Item | Convention | Example |
