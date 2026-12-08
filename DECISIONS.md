@@ -277,6 +277,18 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 - Several reference dates are used for training to give the model more positives, with testing on a later date.
 
 **Status:** accepted.
+
+
+## D-018: Retention is high; churn is defined on a 90-day inactivity label, not annual retention (2026-12-08)
+
+**Status:** Accepted
+
+**Context:** Annual retention (customers active January to October of one year and again the next) is 95.4% (2018), 96.4% (2019), 97.6% (2020) and 97.4% (2021). Cohort retention for customers first seen in 2019, 2020 and 2021 (300, 192 and 85 customers) is 86.7%, 90.1% and 95.3% in year 1.
+
+**Decision:** Annual retention is reported as a KPI but is not used as the modelling target. It is too blunt for a base that orders about monthly. Cohort retention is reported with its limits: the 2018 group is left-censored (history starts at the left edge of the data) and survivor-biased, and the later cohorts are small, so differences between them are not treated as trends.
+
+**Consequence:** The churn target stays the 90-day inactivity label from D-017. No claim is made that customers become more loyal over time; the data supports only what the cohort table shows.
+
 ## Naming conventions
 
 | Item | Convention | Example |
