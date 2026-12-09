@@ -305,7 +305,7 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Context:** On customers who ordered in the last 90 days, logistic regression and gradient boosting reach PR-AUC 0.376 and 0.380 (ROC-AUC 0.901 and 0.903). Nine extra rhythm and spend features were added: longest gap, gap spread and regularity, last gap and its ratio to the average, orders in 30 days, spend trend, and silence relative to the longest gap.
 
-**Decision:** Keep logistic regression on the 12 baseline features as the reference model and boosting as the challenger. The extra features are not adopted. Customer-level bootstrap (200 resamples), PR-AUC differences on the primary group: boosting extended minus base +0.000 (-0.007, +0.007); logistic extended minus base -0.004 (-0.010, +0.003); boosting minus logistic on the base features +0.005 (-0.003, +0.014). No interval excludes zero.
+**Decision:** Keep logistic regression on the 12 baseline features as the reference model and boosting as the challenger. The extra features are not adopted. Customer-level bootstrap (200 resamples), PR-AUC differences on the primary group: boosting extended minus base +0.002 (-0.005, +0.009); logistic extended minus base -0.004 (-0.010, +0.003); boosting minus logistic on the base features +0.005 (-0.003, +0.014). No interval excludes zero.
 
 **Consequence:** The limit looks like the information in order history, not the algorithm or its inputs. Tuning with time-aware cross-validation, calibration, the decision threshold and SHAP follow. The extended-feature experiment stays in the repository as a documented negative result.
 
