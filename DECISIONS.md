@@ -299,6 +299,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** On the primary group the recency rule scores ROC-AUC 0.796 and PR-AUC 0.223, and logistic regression 0.901 and 0.376. On all customers they score 0.868 and 0.544, and 0.917 and 0.595. Later models must beat logistic regression on the primary group. The test period has no October to December reference dates, so seasonal behaviour is not validated; this goes into the README limitations. Confidence intervals by resampling customers are still to do.
 
+## D-020: Logistic regression on 12 features is the reference churn model; boosting and extra features add nothing measurable (2026-12-09)
+
+**Status:** Accepted, revisited after tuning
+
+**Context:** On customers who ordered in the last 90 days, logistic regression and gradient boosting reach PR-AUC 0.376 and 0.380 (ROC-AUC 0.901 and 0.903). Nine extra rhythm and spend features were added: longest gap, gap spread and regularity, last gap and its ratio to the average, orders in 30 days, spend trend, and silence relative to the longest gap.
+
+**Decision:** Keep logistic regression on the 12 baseline features as the reference model and boosting as the challenger. The extra features are not adopted. Customer-level bootstrap (200 resamples), PR-AUC differences on the primary group: boosting extended minus base +0.000 (-0.007, +0.007); logistic extended minus base -0.004 (-0.010, +0.003); boosting minus logistic on the base features +0.005 (-0.003, +0.014). No interval excludes zero.
+
+**Consequence:** The limit looks like the information in order history, not the algorithm or its inputs. Tuning with time-aware cross-validation, calibration, the decision threshold and SHAP follow. The extended-feature experiment stays in the repository as a documented negative result.
+
 ## Naming conventions
 
 | Item | Convention | Example |
