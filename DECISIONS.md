@@ -309,6 +309,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** The limit looks like the information in order history, not the algorithm or its inputs. Tuning with time-aware cross-validation, calibration, the decision threshold and SHAP follow. The extended-feature experiment stays in the repository as a documented negative result.
 
+## D-021: Churn probabilities are not stable over time; rank with the model, take expected values from recent observed rates (2026-12-09)
+
+**Status:** Accepted, revisited after the tenure experiment
+
+**Context:** In the test period (March to August 2022), customers who ordered in the last 90 days churned at 0.066. Logistic regression and boosting predicted 0.047 and 0.050 on average (expected calibration error 0.020 and 0.016). Slopes are 0.96 to 1.10, so the shape is right and the level is too low; the top decile is predicted at 0.26 and 0.30 against 0.36 and 0.35 observed. A logistic model trained on active customers only shows the same gap (0.049, error 0.017), while in training the all-customer model was calibrated for active customers (0.068 predicted, 0.071 observed). Active customers in the test period have much longer tenure (+76%) and many more past orders (+93%) than in training. Observed churn fell 7% (0.0713 to 0.066) while predictions fell about 31%. Seasonality does not explain it: the test period has no October to December months and its rate is below the March to August rate of the training years (about 0.076).
+
+**Decision:** Use the models to rank customers, which is the part that carries over. For cost-benefit work, take expected churn rates from observed rates by risk decile in the most recent window, not from the raw probabilities. The cause is not established. The working hypothesis is that the link between long tenure and low churn, learned across customers, does not hold as the same customers age.
+
+**Consequence:** Tuning adds a refit without tenure_days and n_orders to test the hypothesis, and calibration is checked for every later model. Reports label raw probabilities as uncalibrated for the test period. No claim of drift or of a causal tenure effect is made.
+
 ## Naming conventions
 
 | Item | Convention | Example |
