@@ -289,6 +289,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** The churn target stays the 90-day inactivity label from D-017. No claim is made that customers become more loyal over time; the data supports only what the cohort table shows.
 
+## D-019: Churn models are tested on a later period with a gap and scored on recently active customers (2026-12-09)
+
+**Status:** Accepted
+
+**Context:** Snapshots of the same customer are correlated, the label looks 90 days ahead, churn has a seasonal pattern, and the label also counts customers already silent for 90 days or more, which flatters simple rules.
+
+**Decision:** Train on reference dates 2019-01 to 2021-12 (161,470 rows). Drop 2022-01 and 2022-02 (9,820 rows), because their label windows overlap the training period. Test on 2022-03 to 2022-08 (29,680 rows). The primary evaluation group is customers who ordered in the 90 days before the reference date (88.3% of test rows, churn rate 6.6%); all customers (churn rate 12.1%) are reported as a secondary view. Features exclude customer id, reference date and calendar month.
+
+**Consequence:** On the primary group the recency rule scores ROC-AUC 0.796 and PR-AUC 0.223, and logistic regression 0.901 and 0.376. On all customers they score 0.868 and 0.544, and 0.917 and 0.595. Later models must beat logistic regression on the primary group. The test period has no October to December reference dates, so seasonal behaviour is not validated; this goes into the README limitations. Confidence intervals by resampling customers are still to do.
+
 ## Naming conventions
 
 | Item | Convention | Example |
