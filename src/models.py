@@ -19,7 +19,7 @@ def make_logistic(features):
     """Logistic regression on the given columns; no class weights, to keep probabilities honest."""
     log_columns = [c for c in features if c in LOG_FEATURES]
     prep = ColumnTransformer(
-        [("log", FunctionTransformer(np.log1p), log_columns)], remainder="passthrough"
+        [("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one"), log_columns)], remainder="passthrough"
     )
     steps = [("prep", prep), ("scale", StandardScaler()), ("model", LogisticRegression(max_iter=1000))]
     return Pipeline(steps)
