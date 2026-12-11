@@ -349,6 +349,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** Revenue at risk per monthly campaign is about 165,000 of past-year revenue, a proxy and not a forecast of lost revenue. The test period holds only 4,747 customers, so uncertainty is wide; confidence intervals for the cost-benefit results come from a customer-level bootstrap in the statistics step.
 
+## D-025: Models are explained by feature group, not by single feature (2026-12-11)
+
+**Status:** Accepted
+
+**Context:** SHAP on 3,000 active test snapshots gives single-feature importance ranks that correlate only 0.19 between logistic regression and boosting (top-3 overlap 1 of 3), although both score the same PR-AUC. The features overlap: ten pairs have a rank correlation of 0.8 or more, and order_trend, recent_share and relative_silence are formulas of other features.
+
+**Decision:** Importance is reported for four groups, chosen from the feature correlations before the SHAP values were grouped: frequency and volume, silence, recent change and basket value. A group's value is the sum of its features' SHAP values, which is exact because SHAP is additive. Single-feature rankings are not reported as drivers.
+
+**Consequence:** Per customer, the two models agree on the groups that carry the prediction (correlation 0.98 for frequency and volume, 0.94 for silence), and frequency and volume is about three quarters of the summed importance in both. Recent change matters in the logistic model (0.238) and hardly in boosting (0.059). These are associations inside the model, not causes of churn.
+
 ## Naming conventions
 
 | Item | Convention | Example |
