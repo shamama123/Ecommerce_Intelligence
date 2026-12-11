@@ -329,6 +329,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** A gap of about 0.01 between predicted and observed churn remains in the test period, so cost-benefit work still uses observed rates by risk decile (D-021). Validation windows include October to December and the test period does not, so calibration levels differ between them.
 
+## D-023: Prioritise customers by expected value at stake, not by churn probability alone (2026-12-11)
+
+**Status:** Accepted, observational, assumptions explicit
+
+**Context:** In the test period (active customers, 10 risk deciles from the logistic model) mean past-year revenue falls from 7,055 in the lowest-risk decile to 653 in decile 9 and 289 in decile 10, while the observed churn rate rises from 0.000 to 0.349. The break-even save rate (cost / (churn rate x margin x past-year revenue)) is therefore lowest in decile 9, not decile 10, at every cost and margin setting tried.
+
+**Decision:** Campaign targeting is ranked by churn rate times customer value, using observed decile churn rates (D-021). Contact cost (1, 3, 10) and margin (10%, 20%, 30%) are stated assumptions, not facts from the data. Save rates are unknown and are reported as break-even thresholds, to be settled by an experiment.
+
+**Consequence:** No claim is made that any campaign saves revenue. A retained customer is assumed to be worth one year of past-year revenue at the stated margin, which ignores that a save may only delay churn. Revenue still includes gift cards (D-007).
+
 ## Naming conventions
 
 | Item | Convention | Example |
