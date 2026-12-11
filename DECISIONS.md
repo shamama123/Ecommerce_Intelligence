@@ -319,6 +319,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** Tuning adds a refit without tenure_days and n_orders to test the hypothesis, and calibration is checked for every later model. Reports label raw probabilities as uncalibrated for the test period. No claim of drift or of a causal tenure effect is made.
 
+## D-022: The churn model uses 10 features without tenure and order count; logistic regression is the final model (2026-12-11)
+
+**Status:** Accepted, test period used for reporting only
+
+**Context:** Three rolling validation windows inside the training period (references 2020-06 to 2021-11, each after a gap as long as the label window), scored on recently active customers. Dropping tenure_days and n_orders left mean PR-AUC unchanged for logistic regression (0.3420 to 0.3427) and raised it for boosting (0.3336 to 0.3434, about one spread across folds of 0.012), and moved the calibration bias from slightly under-predicting (-0.009 and -0.004) to slightly over-predicting (+0.004). Eight boosting settings on the 10 features score 0.343 to 0.346 against 0.3434 for the default; the best beats it by 0.002, far below the spread across folds (0.0145). In the test period the same change lifted mean predicted churn from 0.047 to 0.057 (logistic) and from 0.050 to 0.059 (boosting) against 0.066 observed, with PR-AUC unchanged.
+
+**Decision:** Remove tenure_days and n_orders. Keep boosting at its default settings. Logistic regression (0.3427) and boosting (0.3434) tie on validation, so the simpler model is the final one: its coefficients are directly explainable and it needs no tuning. Boosting stays as the cross-check for SHAP explanations. Choices were made on the validation windows, not on the test period.
+
+**Consequence:** A gap of about 0.01 between predicted and observed churn remains in the test period, so cost-benefit work still uses observed rates by risk decile (D-021). Validation windows include October to December and the test period does not, so calibration levels differ between them.
+
 ## Naming conventions
 
 | Item | Convention | Example |
