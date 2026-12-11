@@ -339,6 +339,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** No claim is made that any campaign saves revenue. A retained customer is assumed to be worth one year of past-year revenue at the stated margin, which ignores that a save may only delay churn. Revenue still includes gift cards (D-007).
 
+## D-024: Churn rates per snapshot, money per monthly campaign, each churner counted once (2026-12-11)
+
+**Status:** Accepted
+
+**Context:** The 26,204 active snapshots in the test period come from 4,747 customers. The 1,730 churned snapshots are 913 customers: 380 appear once, 250 twice, 282 three times and 1 four times, because 90-day labels at monthly dates overlap. Summing past-year revenue over snapshots gives 992,579; counting each churner once gives 568,331.
+
+**Decision:** Churn rates and decile tables stay per snapshot, the unit the model is trained and evaluated on. Money figures (net benefit, contacts, revenue at risk) are reported per monthly campaign, meaning the total divided by the 6 reference dates, and never summed over months. Revenue at risk for the whole period counts each customer once.
+
+**Consequence:** Revenue at risk per monthly campaign is about 165,000 of past-year revenue, a proxy and not a forecast of lost revenue. The test period holds only 4,747 customers, so uncertainty is wide; confidence intervals for the cost-benefit results come from a customer-level bootstrap in the statistics step.
+
 ## Naming conventions
 
 | Item | Convention | Example |
