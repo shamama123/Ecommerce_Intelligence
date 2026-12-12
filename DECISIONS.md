@@ -379,6 +379,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** These figures describe the past; forward-looking value is D-026. Where the assumptions fail: revenue is not profit; lifetime revenue grows with time since first order and tenure is not controlled, so low-value segments may contain young customers; segments are one snapshot at 2022-10-31 and customers move between them (migration not analysed); the top group is only partly stable, so a top-10% list needs refreshing; segment differences are observational, not causal.
 
+## D-028: Revenue is forecast with Holt-Winters, whose gain sits in the November to January peak, and the forward figure is a scenario (2026-12-12)
+
+**Status:** Accepted
+
+**Context:** 58 monthly revenue totals (2018-01 to 2022-10) scored with 32 rolling origins, three months ahead, with at least 24 months of history. Holt-Winters has the lowest error (WAPE 13.3% against 16.2% for last month, MAE 115.6k against 141.1k) but beats last month at only 19 of 32 origins (24 of 32 against seasonal x growth). Its gain sits in November to January (MAE 90.6k against 212.1k for last month, 19 forecasts from two seasons); from February to October the two are tied (121.8k against 123.6k). Prime Day moved between months (2018-07, 2019-07, 2020-10, 2021-06, 2022-07, confirmed from the top days and published dates); leaving those months out lowers seasonal naive's error by 8% and does not change the ranking.
+
+**Decision:** Holt-Winters (damped additive trend, multiplicative seasonality, fixed before scoring, no variants tried) is the reported forecast model, and its claimed advantage is limited to the year-end peak; outside it, last month is as good. The forward forecast for 2022-11 to 2023-01 shows three seasonal methods side by side (3,331k Holt-Winters, 3,119k seasonal x growth, 3,080k seasonal naive) with an 80% band from rolling-origin actual-to-forecast ratios (36% wide one month ahead, 54% three months ahead). It is a planning scenario: data after 2022-10-31 is incomplete (D-010), so it cannot be checked against actual months.
+
+**Consequence:** Only two earlier year-end seasons support the peak result and the forecasts overlap, so no significance is claimed. The band leans upward because the 2020 surge is in its errors, and Holt-Winters implies +8% on last year although January to October 2022 was flat, so the lower methods are the more cautious reading. The series is the spending of a fixed panel of about 5,000 consumers, not a company's revenue. Other models such as SARIMA were not tried.
+
 ## Naming conventions
 
 | Item | Convention | Example |
