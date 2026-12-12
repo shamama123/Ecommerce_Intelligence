@@ -359,6 +359,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** Per customer, the two models agree on the groups that carry the prediction (correlation 0.98 for frequency and volume, 0.94 for silence), and frequency and volume is about three quarters of the summed importance in both. Recent change matters in the logistic model (0.238) and hardly in boosting (0.059). These are associations inside the model, not causes of churn.
 
+## D-026: Predictive customer value adds a small ranking gain, not a reliable error gain, over last year's revenue (2026-12-12)
+
+**Status:** Accepted
+
+**Context:** Next-365-day revenue on 38,623 test rows from 4,869 customers (references 2021-03-01 to 2021-10-01). Training years grew by a factor of 1.282, the test year by 1.015. Against last year's revenue the Poisson regression has a mean absolute error 15.5 lower (interval -34.4 to +4.5) and a rank correlation 0.017 higher (0.014 to 0.021). Poisson boosting has an error 27.2 higher (8.7 to 45.9), over-predicts the total by 12% and has a rank correlation 0.019 higher.
+
+**Decision:** Last year's revenue (`revenue_365`) is the reference measure of customer value. The Poisson regression is reported as the predictive value model for ranking and explanation, and no claim is made that it improves the error. The second CLV approach (BG/NBD) is dropped: if last year's spend already carries the signal, a model built on recency and frequency has less to add. Value is revenue, and any profit figure uses an assumed margin (D-023).
+
+**Consequence:** Level forecasts have to be rescaled to recently observed growth, the same drift problem as D-021, so customer ranks are the usable output. Intervals come from 200 customer-level bootstrap draws.
+
 ## Naming conventions
 
 | Item | Convention | Example |
