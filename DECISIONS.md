@@ -369,6 +369,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** Level forecasts have to be rescaled to recently observed growth, the same drift problem as D-021, so customer ranks are the usable output. Intervals come from 200 customer-level bootstrap draws.
 
+## D-027: Historical customer value is reported by tier and RFM segment, with the limits of revenue-based value stated (2026-12-12)
+
+**Status:** Accepted
+
+**Context:** 5,015 customers with orders up to 2022-10-31 (11 ordered only afterwards and are excluded). Mean lifetime revenue 8,227, median 5,373. The top 10% hold 36.3% of revenue, the top 1% hold 6.8%, Gini 0.529. Year to year, 60-63% of the top 10% stay in it and the rank correlation of yearly revenue is 0.77-0.81 (2022 covers ten months). Champions (RFM, as at the cutoff) are 1,695 customers (34%) with 68.1% of lifetime revenue and 66.3% of revenue earned before the last 365 days. Segment medians run from 13,816 (Champions) to 645 (Inactive); the intervals do not overlap except Light and At risk.
+
+**Decision:** Lifetime revenue per customer is the historical customer value, shown by value tier (top 10%, next 40%, bottom 50%) and by RFM segment, with bootstrap intervals (200 customer-level draws) for segment medians. Value is revenue including gift cards (D-007); no cost or margin exists, so profit figures use assumed margins (D-023). Because segments are built from the last 365 days, the segment table also shows revenue earned before that window.
+
+**Consequence:** These figures describe the past; forward-looking value is D-026. Where the assumptions fail: revenue is not profit; lifetime revenue grows with time since first order and tenure is not controlled, so low-value segments may contain young customers; segments are one snapshot at 2022-10-31 and customers move between them (migration not analysed); the top group is only partly stable, so a top-10% list needs refreshing; segment differences are observational, not causal.
+
 ## Naming conventions
 
 | Item | Convention | Example |
