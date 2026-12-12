@@ -389,6 +389,16 @@ Shares are of the 4,867 clustered customers and use trailing 365-day revenue.
 
 **Consequence:** Only two earlier year-end seasons support the peak result and the forecasts overlap, so no significance is claimed. The band leans upward because the 2020 surge is in its errors, and Holt-Winters implies +8% on last year although January to October 2022 was flat, so the lower methods are the more cautious reading. The series is the spending of a fixed panel of about 5,000 consumers, not a company's revenue. Other models such as SARIMA were not tried.
 
+## D-029: Uncertainty uses customer-level resampling and effect sizes, and the A/B test is a design this panel is too small to run (2026-12-12)
+
+**Status:** Accepted
+
+**Context:** Churn rates by risk decile come from 26,204 test snapshots of 4,747 customers. Treating snapshots as independent understates the uncertainty: the top decile churns at 34.9% with a customer-level bootstrap interval of 32.5 to 37.3% (31% wider than the naive 33.1 to 36.7%, a design effect of about 1.7); decile 9 is 17.3% (15.5 to 19.0) and decile 8 is 7.8% (6.7 to 9.0). Deciles 1 and 2 have no churners, where the bootstrap collapses and the Wilson upper bound of 0.1% applies. At 5% significance and 80% power, a 20% relative drop in churn needs 694 customers per arm in decile 10, 1,716 in decile 9 and 4,206 in decile 8; the top decile has 1,059 distinct customers over six months, enough to detect a drop of about 23% or more. Across the six RFM segments the Kruskal-Wallis H is 3,229 for lifetime revenue and all 15 pairs stay significant after Holm; Champions against Inactive has Cliff's delta 0.98 and Light against At risk the smallest at 0.13.
+
+**Decision:** Rates built from repeated snapshots are reported with customer-level resampling, and with the Wilson interval where events are rare. Segment differences are reported as Cliff's delta with Holm-corrected p-values, never as p-values alone. The effect of a retention campaign is not claimed: the A/B design (customer-level randomisation, each customer enrolled once, no order in the following 90 days as the primary outcome, intention-to-treat analysis) is a design for a business with more customers than this panel, which could detect only drops of about 23% or more in the top decile.
+
+**Consequence:** Sampling noise in the decile churn rates (about 7% to 15% either side in deciles 8 to 10) is small next to the assumed margin, contact cost and save rate, so the cost-benefit conclusions (D-023, D-024) depend on those assumptions and not on sampling. The intervals do not cover drift over time (D-021). The segments are built from the same recency, frequency and spend data as lifetime revenue, so the deltas describe the segments and are not discoveries; on revenue before the last 365 days they shrink by 0.05 to 0.11 and the ordering stays. A bootstrap interval for the net benefit was not computed.
+
 ## Naming conventions
 
 | Item | Convention | Example |
