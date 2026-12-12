@@ -1,0 +1,5 @@
+method,Feb-Oct,Nov-Jan
+holt-winters,121823.0,90590.0
+naive,123605.0,212114.0
+seasonal naive,177640.0,163951.0
+seasonal x growth,174400.0,133771.0
