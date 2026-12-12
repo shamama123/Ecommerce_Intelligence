@@ -8,3 +8,5 @@ pyarrow
 jupyter
 pytest
 ruff
+shap
+statsmodels
