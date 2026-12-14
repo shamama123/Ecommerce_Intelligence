@@ -271,7 +271,7 @@ with tabs[3]:
     )
     future_points = future.mark_point(filled=True, size=70, opacity=1).encode(tooltip=point_tip)
     st.altair_chart(past + divider_rule + actual_label + forecast_label + future_line + future_points)
-    st.caption("Grey: actual revenue. The dotted line marks where the actual data ends and the forecast begins. Hover over a coloured line to see what the method does and how far off it has been before (the error in the table below the next chart). The forecast cannot be checked against data, because months after October 2022 are incomplete (D-010). It is the spending of a fixed panel of about 5,000 consumers, and only two earlier November to January seasons inform it.")
+    st.caption("Grey: actual revenue. The dotted line marks where the actual data ends and the forecast begins. Hover over a coloured line to see what the method does and how far off it has been before (the error in the table below the next chart). The forecast cannot be checked against data, because months after October 2022 are incomplete (D-010). It is the spending of a fixed panel of about 5,000 consumers, and the method's advantage in November to January was measured on only two seasons of tests.")
     outlook = pd.DataFrame({
         "Month": fwd["month"].dt.strftime("%b %Y"),
         "Forecast": fwd["holt-winters"],
@@ -298,7 +298,7 @@ with tabs[3]:
     st.subheader("Where Holt-Winters helps: error by season")
     by_season = season.rename(columns={"method": "Method", "Feb-Oct": "February to October", "Nov-Jan": "November to January"})
     render(by_season, {"February to October": "{:,.0f}", "November to January": "{:,.0f}"})
-    st.caption("From February to October Holt-Winters is about level with the flat forecast; the gain is in November to January, which rests on only two seasons.")
+    st.caption("From February to October Holt-Winters is about level with the flat forecast; the gain is in November to January, measured on 19 forecasts from only two seasons.")
 
 with tabs[4]:
     grid = table("net_benefit")
@@ -350,7 +350,7 @@ with tabs[5]:
         "**Validation is temporal.** Models train on earlier dates and are tested on March to August 2022, with a gap between (D-019). The test period has no October to December reference dates.",
         "**Calibration.** Both models under-predict the churn level by roughly one percentage point; the cause is not established.",
         "**Everything here is observational.** Segment differences and feature importances describe the data and the models; they do not show that any action would change behaviour. A save rate has to be measured in an experiment, and the panel is too small to run one.",
-        "**The forecast is a planning scenario.** It cannot be checked against data and rests on two earlier November to January seasons.",
+        "**The forecast is a planning scenario.** It cannot be checked against data, and its advantage in November to January was measured on only two seasons of tests (D-028).",
         "**Not done:** segment migration over time, a bootstrap interval for net benefit, and XGBoost and MLflow, which are not used.",
     ]
     st.markdown("\n".join(f"- {item}" for item in limits))
