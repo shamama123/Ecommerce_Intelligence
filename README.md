@@ -11,7 +11,7 @@ The data are the purchases of a fixed panel of about 5,000 consumers (2018 to Oc
 | Growth | 2021 revenue 11,120,070 (+19.1% on 2020); orders +13.8%; active customers +2.9%; average order value 54.93 (+4.6%) |
 | Value concentration | The top 10% of customers hold 36.3% of lifetime revenue (Gini 0.53). The Champions segment is 34% of customers and holds 68% of lifetime revenue |
 | Churn risk (proxy) | Test-period churn 6.6%; the highest-risk decile churns at 34.9% (customer-level bootstrap interval 32.5% to 37.3%), 5.3 times the average |
-| Model quality | Precision-recall AUC 0.375 (logistic regression, final model) and 0.38 (boosting cross-check) against 0.255 and 0.223 for recency rules and a 6.6% base rate |
+| Model quality | Precision-recall AUC 0.375 (logistic regression, final model) and 0.38 (boosting cross-check) against 0.255 and 0.223 for two simple rules (fewest recent orders, longest silence) and a 6.6% base rate |
 | Retention business case | 796 net benefit per monthly campaign at the default assumptions (cost 3, margin 20%, save rate 20%); the result depends on the assumed margin and save rate |
 | Revenue forecast | Holt-Winters had the lowest rolling-origin error (mean absolute error 115,641 against 141,122 for repeating the last month) but beats that baseline at only 19 of 32 origins. Nov 2022 to Jan 2023 scenario: 3,331,213 |
 
