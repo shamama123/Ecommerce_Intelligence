@@ -123,3 +123,5 @@ The test suite covers cleaning, feature building, models, forecasting, the value
 - **The retention business case rests on assumptions.** The save rate and margin are not measured. A randomised experiment would be needed, and the panel is too small to run one (decile 10 needs 1,388 customers for a 20% drop; the panel has 1,059 there).
 - **The forecast is a scenario.** It cannot be checked against data, because months after October 2022 are incomplete, and its advantage in November to January was measured on 19 forecasts from only two seasons.
 - **Not done:** segment migration over time, an interval for the campaign's net benefit, XGBoost and experiment tracking (MLflow).
+
+Executive report: [docs/executive_report.pdf](docs/executive_report.pdf)
