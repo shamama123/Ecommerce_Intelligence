@@ -24,6 +24,8 @@ REQUIRED = {
     "revenue_forward": ["month", "step", "naive", "seasonal naive", "seasonal x growth", "holt-winters", "low", "high", "last_year"],
     "net_benefit": ["cost", "margin", "save_rate", "deciles", "customers_per_campaign", "net_per_campaign"],
     "ab_sample_sizes": ["decile", "baseline", "reduction", "per_arm"],
+    "forecast_by_season": ["method", "Feb-Oct", "Nov-Jan"],
+    "ab_detectable": ["decile", "baseline", "per_arm", "detectable_reduction"],
 }
 
 
