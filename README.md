@@ -32,6 +32,8 @@ These are observational findings. The data cannot show that any retention action
 
 Open E-commerce 1.0, Harvard Dataverse: authentic consumer purchase histories, 2018 to 2022. The data are not redistributed here and `data/` is not committed; download them from Harvard Dataverse and check the terms there.
 
+Citation: Berke, A., Calacci, D., Mahari, R., Yabe, T., Larson, K. and Pentland, S. Open e-commerce 1.0, five years of crowdsourced U.S. Amazon purchase histories with user demographics. Scientific Data 11, 491 (2024). https://doi.org/10.1038/s41597-024-03329-6
+
 - Orders after 2022-10-31 are treated as incomplete, because customers exported their histories on different dates (D-010). The cutoff lives in `src/config.py`.
 - Revenue is spending, not profit, and includes gift cards (D-007).
 - Churn is a behavioural proxy: no order within 90 days after a reference date, for customers with at least 3 earlier orders (D-017). The data hold no confirmed cancellations.
